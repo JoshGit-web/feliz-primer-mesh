@@ -4,58 +4,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101923">
+  <meta name="theme-color" content="#101a31">
   <title>FRECUENCIA 611</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
 </head>
 <body>
-  <main id="game-shell">
-    <header class="hud">
-      <div class="brand">FRECUENCIA <strong>611</strong></div>
-      <div class="progress"><span id="fragment-count">0</span> / 5 señales</div>
-      <button id="sound-button">♫ Sonido: apagado</button>
+  <main class="game-container">
+    <header class="topbar">
+      <div class="logo">FRECUENCIA <span>611</span></div>
+      <div class="edition">EDICIÓN PRIMER MES · 06.11</div>
     </header>
 
-    <section id="stage-wrap">
-      <canvas id="game" width="960" height="540"></canvas>
+    <section class="game-frame">
+      <div id="game"></div>
 
-      <div id="intro" class="overlay">
-        <div class="panel">
-          <p class="eyebrow">TRANSMISIÓN ENTRANTE · REGISTRO 611</p>
-          <h1>Hay una señal<br><em>buscándote.</em></h1>
-          <p>Una coordenada se repite en todos los registros. Explora los lugares, encuentra los fragmentos y descubre qué intenta decirte esta frecuencia.</p>
-          <button id="start-button" class="primary">INICIAR EXPLORACIÓN</button>
-          <small>WASD / flechas para moverte · E para interactuar</small>
+      <div class="hud">
+        <span id="sector">PRÓLOGO</span>
+        <span id="progress">SEÑALES 0 / 5</span>
+      </div>
+
+      <div id="intro" class="screen">
+        <div class="dialogue-card">
+          <div class="eyebrow">UNA INVITACIÓN PARA TOTO</div>
+          <h1>FRECUENCIA<br>611</h1>
+          <p>
+            He preparado un pequeño lugar para nosotros.
+            Un festival, cinco señales y una historia que
+            quiero volver a recorrer contigo.
+          </p>
+          <p>
+            ¿Estás listo para descubrir lo que hay al final?
+          </p>
+          <button id="start">ENTRAR AL FESTIVAL</button>
         </div>
       </div>
 
-      <div id="message" class="message hidden">
-        <p id="message-text"></p>
-        <button id="message-close">CONTINUAR</button>
-      </div>
-
-      <div id="ending" class="overlay hidden">
-        <div class="panel">
-          <p class="eyebrow">TRANSMISIÓN COMPLETADA</p>
-          <h1>Dos lugares.<br><em>Un mismo cielo.</em></h1>
-          <p>La señal nunca estuvo perdida. Solo estaba esperando el momento de llegar hasta ti.</p>
-          <p class="final-note">Hay encuentros que empiezan sin hacer ruido y, aun así, terminan convirtiéndose en nuestro lugar favorito.</p>
-          <button id="restart-button" class="primary">VOLVER A EXPLORAR</button>
+      <div id="dialogue" class="screen hidden">
+        <div class="dialogue-card">
+          <div class="eyebrow" id="dialogue-label">SEÑAL RECUPERADA</div>
+          <h2 id="dialogue-title"></h2>
+          <p id="dialogue-text"></p>
+          <button id="dialogue-next">CONTINUAR</button>
         </div>
       </div>
 
-      <div class="touch-controls">
-        <div class="move-controls">
-          <button data-control="left">◀</button>
-          <button data-control="right">▶</button>
+      <div id="ending" class="screen hidden">
+        <div class="dialogue-card ending-card">
+          <div class="eyebrow">TRANSMISIÓN COMPLETADA</div>
+          <h1>611</h1>
+          <h2>Feliz primer mes, Toto.</h2>
+          <p>
+            De todas las personas que podrían haber coincidido,
+            me alegra muchísimo que hayas sido tú.
+          </p>
+          <p>
+            Me gusta pensar que, incluso en un universo enorme,
+            encontramos la manera de llegar al mismo lugar.
+          </p>
+          <p>
+            Gracias por cada conversación, cada momento y
+            cada día que hemos compartido.
+          </p>
+          <p class="signature">
+            Esta celebración es nuestra.
+          </p>
+          <button id="restart">VOLVER A RECORRER EL FESTIVAL</button>
         </div>
-        <button data-control="interact" class="action-control">E / ACCIÓN</button>
       </div>
     </section>
 
-    <footer class="footer">
-      <span id="location-label">ÓRBITA CERO · EL ENCUENTRO</span>
-      <span>Una pequeña exploración entre dos cielos</span>
+    <section class="controls">
+      <div class="control-help">
+        <span>← →</span> MOVER
+        <span>ESPACIO</span> SALTAR
+        <span>E</span> INTERACTUAR
+      </div>
+      <div class="mobile-controls">
+        <button id="left">◀</button>
+        <button id="jump">▲</button>
+        <button id="right">▶</button>
+        <button id="action">E</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>UN UNIVERSO HECHO PARA DOS</span>
+      <span>FRECUENCIA 611 © 2026</span>
     </footer>
   </main>
 
