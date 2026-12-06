@@ -76,15 +76,14 @@ class FestivalScene extends Phaser.Scene {
       this
     );
 
-    this.input.keyboard.on("keydown-RIGHT", () => this.keys.right = true);
-    this.input.keyboard.on("keyup-RIGHT", () => this.keys.right = false);
-    this.input.keyboard.on("keydown-LEFT", () => this.keys.left = true);
-    this.input.keyboard.on("keyup-LEFT", () => this.keys.left = false);
-    this.input.keyboard.on("keydown-A", () => this.keys.left = true);
-    this.input.keyboard.on("keyup-A", () => this.keys.left = false);
-    this.input.keyboard.on("keydown-D", () => this.keys.right = true);
-    this.input.keyboard.on("keyup-D", () => this.keys.right = false);
+this.cursors = this.input.keyboard.createCursorKeys();
 
+this.wasd = this.input.keyboard.addKeys({
+  up: Phaser.Input.Keyboard.KeyCodes.W,
+  left: Phaser.Input.Keyboard.KeyCodes.A,
+  down: Phaser.Input.Keyboard.KeyCodes.S,
+  right: Phaser.Input.Keyboard.KeyCodes.D
+});
     this.createFestivalLights();
     this.updateHUD();
   }
