@@ -591,8 +591,12 @@ document.getElementById("dialogue-next").onclick=()=>{
   scene.physics.world.resume();
 };
 
-document.getElementById("restart").onclick=()=>{
-  document.getElementById("ending").classList.add("hidden");
-  game.scene.stop("Festival");
-  game.scene.start("Festival");
+
+document.getElementById("start").onclick = () => {
+  document.getElementById("intro").classList.add("hidden");
+
+  const scene = game.scene.getScene("Festival");
+
+  scene.gamePaused = false;
+  scene.physics.world.resume();
 };
