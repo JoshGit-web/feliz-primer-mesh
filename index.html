@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101923">
+  <title>FRECUENCIA 611</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="hud">
+      <div class="brand">FRECUENCIA <strong>611</strong></div>
+      <div class="progress"><span id="fragment-count">0</span> / 5 señales</div>
+      <button id="sound-button">♫ Sonido: apagado</button>
+    </header>
+
+    <section id="stage-wrap">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="intro" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">TRANSMISIÓN ENTRANTE · REGISTRO 611</p>
+          <h1>Hay una señal<br><em>buscándote.</em></h1>
+          <p>Una coordenada se repite en todos los registros. Explora los lugares, encuentra los fragmentos y descubre qué intenta decirte esta frecuencia.</p>
+          <button id="start-button" class="primary">INICIAR EXPLORACIÓN</button>
+          <small>WASD / flechas para moverte · E para interactuar</small>
+        </div>
+      </div>
+
+      <div id="message" class="message hidden">
+        <p id="message-text"></p>
+        <button id="message-close">CONTINUAR</button>
+      </div>
+
+      <div id="ending" class="overlay hidden">
+        <div class="panel">
+          <p class="eyebrow">TRANSMISIÓN COMPLETADA</p>
+          <h1>Dos lugares.<br><em>Un mismo cielo.</em></h1>
+          <p>La señal nunca estuvo perdida. Solo estaba esperando el momento de llegar hasta ti.</p>
+          <p class="final-note">Hay encuentros que empiezan sin hacer ruido y, aun así, terminan convirtiéndose en nuestro lugar favorito.</p>
+          <button id="restart-button" class="primary">VOLVER A EXPLORAR</button>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <div class="move-controls">
+          <button data-control="left">◀</button>
+          <button data-control="right">▶</button>
+        </div>
+        <button data-control="interact" class="action-control">E / ACCIÓN</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="location-label">ÓRBITA CERO · EL ENCUENTRO</span>
+      <span>Una pequeña exploración entre dos cielos</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
