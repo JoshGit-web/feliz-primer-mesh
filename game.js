@@ -47,42 +47,24 @@ class FestivalScene extends Phaser.Scene {
     this.zoneDecor = [];
   }
 
-  create() {
-    this.physics.world.setBounds(0, 0, WORLD_WIDTH, H);
-    this.cameras.main.setBounds(0, 0, WORLD_WIDTH, H);
+this.input.keyboard.on("keydown", (event) => {
+  if (event.code === "ArrowLeft" || event.code === "KeyA") {
+    this.keys.left = true;
+  }
 
-    this.createBackground();
-    this.createPlatforms();
-    this.createPlayer();
-    this.createSignals();
-    this.createDecorations();
-    this.createControls();
-    this.createEffects();
+  if (event.code === "ArrowRight" || event.code === "KeyD") {
+    this.keys.right = true;
+  }
+});
 
-    this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
-    this.cameras.main.setDeadzone(280, 150);
+this.input.keyboard.on("keyup", (event) => {
+  if (event.code === "ArrowLeft" || event.code === "KeyA") {
+    this.keys.left = false;
+  }
 
-    this.input.keyboard.on("keydown-E", () => this.interact());
-    this.input.keyboard.on("keydown-SPACE", () => this.jump());
-
-    this.physics.add.collider(this.player, this.ground);
-    this.physics.add.collider(this.player, this.platforms);
-
-    this.physics.add.overlap(
-      this.player,
-      this.signals,
-      this.collectSignal,
-      null,
-      this
-    );
-
-this.cursors = this.input.keyboard.createCursorKeys();
-
-this.wasd = this.input.keyboard.addKeys({
-  up: Phaser.Input.Keyboard.KeyCodes.W,
-  left: Phaser.Input.Keyboard.KeyCodes.A,
-  down: Phaser.Input.Keyboard.KeyCodes.S,
-  right: Phaser.Input.Keyboard.KeyCodes.D
+  if (event.code === "ArrowRight" || event.code === "KeyD") {
+    this.keys.right = false;
+  }
 });
     this.createFestivalLights();
     this.updateHUD();
@@ -492,44 +474,58 @@ this.wasd = this.input.keyboard.addKeys({
     } catch(e) {}
   }
 
-update() {
-  if (this.gamePaused) return;
 
-  const left =
-    this.keys.left ||
-    this.cursors.left.isDown ||
-    this.wasd.left.isDown;
+  update() {
+    if (this.gamePaused) return;
 
-  const right =
-    this.keys.right ||
-    this.cursors.right.isDown ||
-    this.wasd.right.isDown;
+    if (this.keys.left) {
+      this.player.setVelocityX(-210);
+      this.player.setFlipX(true);
+    } else if (this.keys.right) {
+      this.player.setVelocityX(210);
+      this.player.setFlipX(false);
+    } else {
+      this.player.setVelocityX(0);
+    }
 
-  if (left) {
-    this.player.setVelocityX(-210);
-    this.player.setFlipX(true);
-  } else if (right) {
-    this.player.setVelocityX(210);
-    this.player.setFlipX(false);
-  } else {
-    this.player.setVelocityX(0);
+    const zone = Math.min(
+      4,
+      Math.floor(this.player.x / ZONE_WIDTH)
+    );
+
+    document.getElementById("sector").textContent =
+      zoneNames[zone];
+
+    if (
+      this.collected.length === 5 &&
+      this.player.x > WORLD_WIDTH - 230
+    ) {
+      this.triggerEnding();
+    }
   }
 
-  const zone = Math.min(
-    4,
-    Math.floor(this.player.x / ZONE_WIDTH)
-  );
+  triggerEnding() {
+    this.gamePaused = true;
+    this.physics.world.pause();
 
-  document.getElementById("sector").textContent =
-    zoneNames[zone];
+    this.toto = this.add.rectangle(
+      WORLD_WIDTH - 145, 445, 30, 50, 0x202a39
+    ).setDepth(10);
 
-  if (
-    this.collected.length === 5 &&
-    this.player.x > WORLD_WIDTH - 230
-  ) {
-    this.triggerEnding();
+    this.add.rectangle(
+      WORLD_WIDTH - 145, 420, 30, 20, 0x829b83
+    ).setDepth(11);
+
+    this.cameras.main.flash(1300, 255, 226, 165);
+
+    this.time.delayedCall(1800, () => {
+      document.getElementById("ending")
+        .classList.remove("hidden");
+    });
+
+    this.soundTone(660, .5);
   }
-}
+
     // Tu personaje aparece junto a Toto.
     this.toto=this.add.rectangle(
       WORLD_WIDTH-145,445,30,50,0x202a39
