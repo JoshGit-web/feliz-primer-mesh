@@ -1,0 +1,273 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --night: #101923;
+  --panel: #172530;
+  --cream: #e8dfc8;
+  --muted: #9eaa9f;
+  --teal: #668d83;
+  --amber: #d6a66b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #0b1119;
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+#game-shell {
+  width: min(1100px, 100%);
+}
+
+.hud, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud {
+  padding: 0 2px 12px;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.brand {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.brand strong {
+  color: var(--amber);
+}
+
+.sound-button {
+  border: 1px solid #40514e;
+  color: var(--cream);
+  background: #172530;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#stage-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #34464a;
+  border-radius: 8px;
+  background: var(--night);
+  box-shadow: 0 18px 60px #0008;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+}
+
+.footer {
+  padding: 10px 2px 0;
+  font: 10px 'DM Mono', monospace;
+  color: #74847f;
+  letter-spacing: .07em;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: linear-gradient(90deg, #0c151eEF, #0c151e9c);
+}
+
+.panel {
+  width: min(520px, 94%);
+  padding: clamp(18px, 4vw, 38px);
+  border: 1px solid #52645b;
+  background: #14212bef;
+  box-shadow: 0 12px 45px #0008;
+}
+
+.eyebrow {
+  color: var(--amber);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .18em;
+}
+
+h1 {
+  margin: 14px 0;
+  font-size: clamp(30px, 5.4vw, 58px);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+
+h1 em {
+  color: #91afa0;
+  font-style: normal;
+}
+
+.panel p:not(.eyebrow) {
+  color: #bdc7ba;
+  line-height: 1.65;
+  font-size: clamp(12px, 1.6vw, 15px);
+  max-width: 440px;
+}
+
+.primary, #message-close {
+  margin-top: 14px;
+  border: 0;
+  background: var(--amber);
+  color: #18232a;
+  padding: 12px 17px;
+  font: 600 11px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.panel small {
+  display: block;
+  margin-top: 14px;
+  color: #82918b;
+  font: 9px 'DM Mono', monospace;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 28px));
+  padding: 16px 20px;
+  background: #14232bea;
+  border: 1px solid #829b8b;
+  box-shadow: 0 8px 30px #0008;
+  text-align: center;
+}
+
+.message p {
+  margin: 0;
+  color: var(--cream);
+  line-height: 1.5;
+  font-size: clamp(12px, 1.8vw, 16px);
+  white-space: pre-line;
+}
+
+#message-close {
+  padding: 8px 14px;
+  margin-top: 10px;
+}
+
+.final-note {
+  color: var(--amber) !important;
+  font-style: italic;
+}
+
+.touch-controls {
+  position: absolute;
+  inset: auto 14px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+}
+
+.touch-controls button {
+  pointer-events: auto;
+  width: 48px;
+  height: 44px;
+  border: 1px solid #b4c5b277;
+  border-radius: 5px;
+  color: var(--cream);
+  background: #172530bb;
+  font: 12px 'DM Mono', monospace;
+  touch-action: none;
+}
+
+.move-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.touch-controls .action-control {
+  width: auto;
+  min-width: 92px;
+  color: var(--amber);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .touch-controls {
+    opacity: .45;
+  }
+
+  .touch-controls:hover {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 6px;
+  }
+
+  .hud {
+    font-size: 9px;
+  }
+
+  .footer {
+    font-size: 8px;
+  }
+
+  .touch-controls {
+    inset: auto 8px 8px;
+  }
+
+  .touch-controls button {
+    width: 40px;
+    height: 38px;
+  }
+
+  .touch-controls .action-control {
+    min-width: 76px;
+    font-size: 9px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #stage-wrap::after {
+    content: "Gira tu teléfono para explorar en horizontal";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 25%;
+    text-align: center;
+    color: var(--cream);
+    background: #101923ef;
+    font: 12px 'DM Mono', monospace;
+    line-height: 1.7;
+  }
+}
