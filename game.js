@@ -492,38 +492,44 @@ this.wasd = this.input.keyboard.addKeys({
     } catch(e) {}
   }
 
-  update() {
-    if(this.gamePaused)return;
+update() {
+  if (this.gamePaused) return;
 
-    const body=this.player.body;
+  const left =
+    this.keys.left ||
+    this.cursors.left.isDown ||
+    this.wasd.left.isDown;
 
-    if(this.keys.left){
-      this.player.setVelocityX(-210);
-      this.player.setFlipX(true);
-    } else if(this.keys.right){
-      this.player.setVelocityX(210);
-      this.player.setFlipX(false);
-    } else {
-      this.player.setVelocityX(0);
-    }
+  const right =
+    this.keys.right ||
+    this.cursors.right.isDown ||
+    this.wasd.right.isDown;
 
-    const zone=Math.min(
-      4,Math.floor(this.player.x/ZONE_WIDTH)
-    );
-
-    document.getElementById("sector").textContent =
-      zoneNames[zone];
-
-    if(this.collected.length===5 &&
-      this.player.x>WORLD_WIDTH-230){
-      this.triggerEnding();
-    }
+  if (left) {
+    this.player.setVelocityX(-210);
+    this.player.setFlipX(true);
+  } else if (right) {
+    this.player.setVelocityX(210);
+    this.player.setFlipX(false);
+  } else {
+    this.player.setVelocityX(0);
   }
 
-  triggerEnding() {
-    this.gamePaused=true;
-    this.physics.world.pause();
+  const zone = Math.min(
+    4,
+    Math.floor(this.player.x / ZONE_WIDTH)
+  );
 
+  document.getElementById("sector").textContent =
+    zoneNames[zone];
+
+  if (
+    this.collected.length === 5 &&
+    this.player.x > WORLD_WIDTH - 230
+  ) {
+    this.triggerEnding();
+  }
+}
     // Tu personaje aparece junto a Toto.
     this.toto=this.add.rectangle(
       WORLD_WIDTH-145,445,30,50,0x202a39
